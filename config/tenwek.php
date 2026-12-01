@@ -7,7 +7,7 @@ return [
     'url' => env('APP_URL', 'https://tenwekhospitalcollege.ac.ke'),
     'locale' => env('APP_LOCALE', 'en_KE'),
     'email_public' => env('TENWEK_PUBLIC_EMAIL', 'info@tenwekhospitalcollege.ac.ke'),
-    'phone' => env('TENWEK_PUBLIC_PHONE', '+254 700 000 000'),
+    'phone' => env('TENWEK_PUBLIC_PHONE', '+254 728 091 900'),
     'address' => [
         'street' => 'P.O. Box 39, 20400',
         'locality' => 'Bomet',
@@ -21,7 +21,7 @@ return [
     ],
     'hospital' => [
         'name' => 'Tenwek Hospital',
-        'url' => 'https://tenwek.designekta.com/',
+        'url' => 'https://tenwekhosp.org/',
     ],
     'ctc' => [
         'name' => 'Tenwek Cardiothoracic Centre',
@@ -734,8 +734,8 @@ return [
         'top_bar' => [
             'email' => env('TENWEK_COHS_EMAIL', 'shs@tenwekhosp.org'),
             'call_prefix' => 'Call:',
-            'call_display' => env('TENWEK_COHS_TOP_BAR_PHONE', env('TENWEK_PUBLIC_PHONE', '+254 700 000 000')),
-            'call_tel' => env('TENWEK_COHS_TOP_BAR_TEL', preg_replace('/[^\d+]/', '', env('TENWEK_PUBLIC_PHONE', '+254700000000'))),
+            'call_display' => env('TENWEK_COHS_TOP_BAR_PHONE', env('TENWEK_PUBLIC_PHONE', '+254 728 091 900')),
+            'call_tel' => env('TENWEK_COHS_TOP_BAR_TEL', preg_replace('/[^\d+]/', '', env('TENWEK_PUBLIC_PHONE', '+254728091900'))),
             'portal_label' => 'Downloads & forms',
             'portal_url' => null,
         ],
@@ -1057,7 +1057,7 @@ return [
                 'Tenwek Hospital College · College of Health Sciences',
             ],
             'phones' => [
-                env('TENWEK_PUBLIC_PHONE', '+254 700 000 000'),
+                env('TENWEK_PUBLIC_PHONE', '+254 728 091 900'),
             ],
             'email' => env('TENWEK_COHS_EMAIL', 'shs@tenwekhosp.org'),
             'office_hours_lines' => [

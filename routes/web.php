@@ -65,7 +65,9 @@ Route::get('/robots.txt', function () {
         'Disallow: /admin',
         'Disallow: /login',
         '',
-        'Sitemap: '.url('/sitemap.xml'),
+        ...(request()->getHost() === parse_url(config('seo.production_url'), PHP_URL_HOST)
+            ? ['Sitemap: '.rtrim(config('seo.production_url'), '/').'/sitemap.xml']
+            : []),
     ]);
 
     return response($content, 200)->header('Content-Type', 'text/plain; charset=UTF-8');

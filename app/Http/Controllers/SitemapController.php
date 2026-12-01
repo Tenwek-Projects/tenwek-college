@@ -6,6 +6,7 @@ use App\Models\Download;
 use App\Models\NewsPost;
 use App\Models\Page;
 use App\Models\School;
+use App\Support\Seo\SeoPresenter;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -19,14 +20,14 @@ class SitemapController extends Controller
         $xmlLoc = fn (string $u): string => htmlspecialchars($u, ENT_XML1 | ENT_COMPAT, 'UTF-8');
 
         $add = function (string $loc, ?string $lastmod = null) use ($lines, $xmlLoc): void {
-            $lines->push('<url><loc>'.$xmlLoc($loc).'</loc>');
+            $lines->push('<url><loc>'.$xmlLoc(SeoPresenter::canonicalUrl(request(), $loc)).'</loc>');
             if ($lastmod !== null) {
                 $lines->push('<lastmod>'.$xmlLoc($lastmod).'</lastmod>');
             }
             $lines->push('</url>');
         };
 
-        $add(route('home'), now()->toDateString());
+        $add(route('home'));
         $add(route('downloads.index'));
         $add(route('news.index'));
         $add(route('contact.show'));
@@ -36,11 +37,14 @@ class SitemapController extends Controller
         }
 
         foreach (Page::query()->whereNull('school_id')->published()->cursor() as $page) {
+            if (str_contains(strtolower($page->robots ?? ''), 'noindex')) {
+                continue;
+            }
             $add(route('pages.show', $page->slug), $page->updated_at?->toDateString());
         }
 
         foreach (Page::query()->whereNotNull('school_id')->published()->with('school')->cursor() as $page) {
-            if ($page->school) {
+            if ($page->school?->is_active && ! str_contains(strtolower($page->robots ?? ''), 'noindex')) {
                 $add(route('schools.pages.show', [$page->school, $page->slug]), $page->updated_at?->toDateString());
             }
         }

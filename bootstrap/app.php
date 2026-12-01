@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->appendToGroup('web', LogAdminActivity::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\SearchIndexing::class);
 
         $middleware->alias([
             'role' => RoleMiddleware::class,

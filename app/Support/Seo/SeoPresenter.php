@@ -22,7 +22,9 @@ class SeoPresenter
         $tagline = config('tenwek.tagline');
         $baseTitle = "{$site} | ".config('tenwek.institution_legal');
 
-        $canonical = self::absoluteUrl($request, $overrides['canonical'] ?? $request->url());
+        $profile = config('seo.pages.'.trim($request->path(), '/'), []);
+        $overrides = array_replace($profile, array_filter($overrides, fn ($value) => $value !== null && $value !== ''));
+        $canonical = self::canonicalUrl($request, $overrides['canonical'] ?? $request->url());
         $ogImagePath = ! empty($g['default_og_image']) ? $g['default_og_image'] : config('tenwek.default_og_image');
         $defaultImage = Str::startsWith((string) $ogImagePath, ['http://', 'https://'])
             ? self::absoluteUrl($request, (string) $ogImagePath)
@@ -48,7 +50,6 @@ class SeoPresenter
         $schemas = [];
         $schemas[] = self::schemaOrganization($request, $site, $image);
         $schemas[] = self::schemaCollegeOrUniversity($request, $site, $image);
-        $schemas[] = self::schemaMedicalOrganization($request, $site);
         $schemas[] = self::schemaHospitalAffiliation($request);
         $schemas[] = self::schemaWebSite($request, $site);
 
@@ -84,7 +85,7 @@ class SeoPresenter
                 'image' => $image,
                 'url' => $canonical,
                 'site_name' => $site,
-                'locale' => $locale,
+                'locale' => str_replace('-', '_', $locale),
             ],
             'twitter' => [
                 'card' => 'summary_large_image',
@@ -103,6 +104,23 @@ class SeoPresenter
         }
 
         return $request->getSchemeAndHttpHost().'/'.ltrim($url, '/');
+    }
+
+    /** Keep production page identities consistent across the staging and live hosts. */
+    public static function canonicalUrl(Request $request, string $url): string
+    {
+        $absolute = self::absoluteUrl($request, $url);
+        $host = parse_url($absolute, PHP_URL_HOST);
+        $production = rtrim(config('seo.production_url'), '/');
+        $firstPartyHosts = [$request->getHost(), 'college.tenwekhosp.org', parse_url($production, PHP_URL_HOST)];
+        if (! in_array($host, $firstPartyHosts, true)) {
+            return $absolute;
+        }
+
+        $path = parse_url($absolute, PHP_URL_PATH) ?: '/';
+        $query = parse_url($absolute, PHP_URL_QUERY);
+
+        return $production.($path === '/' ? '/' : rtrim($path, '/')).($query ? '?'.$query : '');
     }
 
     protected static function normalizeTitle(string $title, string $baseTitle): string
@@ -162,7 +180,7 @@ class SeoPresenter
      */
     protected static function schemaOrganization(Request $request, string $name, string $image): array
     {
-        $url = config('tenwek.url');
+        $url = rtrim(config('seo.production_url'), '/');
 
         return [
             '@context' => 'https://schema.org',
@@ -170,7 +188,7 @@ class SeoPresenter
             '@id' => $url.'#organization',
             'name' => $name,
             'url' => $url,
-            'logo' => $image,
+            'logo' => self::absoluteUrl($request, asset(config('tenwek.brand_logo'))),
             'image' => $image,
             'email' => config('tenwek.email_public'),
             'telephone' => config('tenwek.phone'),
@@ -184,7 +202,7 @@ class SeoPresenter
      */
     protected static function schemaCollegeOrUniversity(Request $request, string $name, string $image): array
     {
-        $url = config('tenwek.url');
+        $url = rtrim(config('seo.production_url'), '/');
 
         return [
             '@context' => 'https://schema.org',
@@ -194,6 +212,9 @@ class SeoPresenter
             'url' => $url,
             'image' => $image,
             'description' => config('tenwek.tagline'),
+            'address' => self::postalAddress(),
+            'email' => config('tenwek.email_public'),
+            'telephone' => config('tenwek.phone'),
             'parentOrganization' => [
                 '@type' => 'Organization',
                 'name' => config('tenwek.hospital.name'),
@@ -211,7 +232,7 @@ class SeoPresenter
             '@context' => 'https://schema.org',
             '@type' => 'MedicalOrganization',
             'name' => $name,
-            'url' => config('tenwek.url'),
+            'url' => rtrim(config('seo.production_url'), '/'),
             'medicalSpecialty' => [
                 'NursingEducation',
                 'ClinicalEducation',
@@ -237,7 +258,7 @@ class SeoPresenter
      */
     protected static function schemaWebSite(Request $request, string $name): array
     {
-        $url = config('tenwek.url');
+        $url = rtrim(config('seo.production_url'), '/');
 
         return [
             '@context' => 'https://schema.org',
@@ -248,7 +269,7 @@ class SeoPresenter
             'publisher' => ['@id' => $url.'#organization'],
             'potentialAction' => [
                 '@type' => 'SearchAction',
-                'target' => $url.'/downloads?q={search_term_string}',
+                'target' => $url.'/search?q={search_term_string}',
                 'query-input' => 'required name=search_term_string',
             ],
         ];
@@ -265,7 +286,7 @@ class SeoPresenter
             'name' => $title,
             'description' => $description,
             'url' => $canonical,
-            'isPartOf' => ['@id' => config('tenwek.url').'#website'],
+            'isPartOf' => ['@id' => rtrim(config('seo.production_url'), '/').'#website'],
             'primaryImageOfPage' => [
                 '@type' => 'ImageObject',
                 'url' => $image,
@@ -285,7 +306,7 @@ class SeoPresenter
                 '@type' => 'ListItem',
                 'position' => $i + 1,
                 'name' => $item['label'],
-                'item' => self::absoluteUrl($request, $item['href']),
+                'item' => self::canonicalUrl($request, $item['href']),
             ];
         }
 
@@ -333,7 +354,7 @@ class SeoPresenter
             'streetAddress' => $a['street'],
             'addressLocality' => $a['locality'],
             'addressRegion' => $a['region'],
-            'addressCountry' => $a['country_name'],
+            'addressCountry' => $a['country'],
         ];
     }
 

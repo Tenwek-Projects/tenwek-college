@@ -19,7 +19,7 @@ class SchoolController extends Controller
 
         if ($school->slug === 'soc') {
             $seo = SeoPresenter::build($request, array_merge([
-                'title' => $school->name.' | '.config('tenwek.name'),
+                'title' => config('seo.pages.'.$school->slug.'.title') ?: $school->name.' | '.config('tenwek.name'),
                 'description' => $school->excerpt ?? $school->tagline ?? config('tenwek.tagline'),
                 'canonical' => route('schools.show', $school),
                 'breadcrumbs' => [
@@ -39,7 +39,7 @@ class SchoolController extends Controller
             $subhead = is_array($hero) ? (string) ($hero['subhead'] ?? '') : '';
             $seo = SeoPresenter::build($request, array_merge([
                 'title' => $school->name.' · '.$badge.' | '.config('tenwek.name'),
-                'description' => $subhead !== '' ? $subhead : ($school->excerpt ?? $school->tagline ?? config('tenwek.tagline')),
+                'description' => config('seo.pages.cohs.description'),
                 'canonical' => route('schools.show', $school),
                 'breadcrumbs' => [
                     ['label' => 'Home', 'href' => route('home')],
@@ -51,7 +51,7 @@ class SchoolController extends Controller
         }
 
         $seo = SeoPresenter::build($request, [
-            'title' => $school->name.' | '.config('tenwek.name'),
+            'title' => config('seo.pages.'.$school->slug.'.title') ?: $school->name.' | '.config('tenwek.name'),
             'description' => $school->excerpt ?? $school->tagline ?? config('tenwek.tagline'),
             'canonical' => route('schools.show', $school),
             'breadcrumbs' => [

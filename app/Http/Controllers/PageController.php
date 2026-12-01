@@ -87,8 +87,8 @@ class PageController extends Controller
         }
 
         $seoOverrides = [
-            'title' => $page->seo_title ?? $page->title,
-            'description' => $page->seo_description ?? $page->excerpt ?? strip_tags((string) $page->body),
+            'title' => $page->seo_title ?: (config('seo.pages.'.$school->slug.'/'.$page->slug.'.title') ?: $page->title.' | Tenwek Hospital College'),
+            'description' => $page->seo_description ?: (config('seo.pages.'.$school->slug.'/'.$page->slug.'.description') ?: ($page->excerpt ?: strip_tags((string) $page->body))),
             'canonical' => route('schools.pages.show', [$school, $page->slug]),
             'robots' => $page->robots,
             'breadcrumbs' => [
@@ -97,6 +97,20 @@ class PageController extends Controller
                 ['label' => $page->title, 'href' => route('schools.pages.show', [$school, $page->slug])],
             ],
         ];
+        if ($school->slug === 'cohs' && in_array($pageSlug, ['diploma-in-nursing', 'diploma-in-clinical-medicine'], true)) {
+            $seoOverrides['schema'] = [[
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $page->title,
+                'description' => $seoOverrides['description'],
+                'url' => SeoPresenter::canonicalUrl($request, route('schools.pages.show', [$school, $page->slug])),
+                'provider' => [
+                    '@type' => 'CollegeOrUniversity',
+                    '@id' => rtrim(config('seo.production_url'), '/').'#college',
+                    'name' => config('tenwek.name'),
+                ],
+            ]];
+        }
         if ($school->slug === 'soc' && in_array($pageSlug, $socCourseSlugs, true)) {
             $programmesIndexUrl = route('schools.pages.show', [$school, 'academic-programmes']);
             $pageUrl = route('schools.pages.show', [$school, $page->slug]);
