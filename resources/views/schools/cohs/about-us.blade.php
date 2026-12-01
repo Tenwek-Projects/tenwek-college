@@ -4,6 +4,9 @@
     $histPath = $A['history_image'] ?? 'banner-nursing.jpg';
     $historyImage = \App\Support\Cohs\CohsLandingRepository::publicMediaUrl(is_string($histPath) ? $histPath : null) ?? asset(is_string($histPath) ? $histPath : 'banner-nursing.jpg');
     $historyAlt = $A['history_image_alt'] ?? '';
+    $P = $A['principal_message'] ?? [];
+    $principalPath = $P['image'] ?? 'images/cohs/Mosonik.webp';
+    $principalImage = \App\Support\Cohs\CohsLandingRepository::publicMediaUrl(is_string($principalPath) ? $principalPath : null) ?? asset(is_string($principalPath) ? $principalPath : 'images/cohs/Mosonik.webp');
     $heroImage = asset('images/image-2.jpg');
     $todayImage = asset('images/image-1.jpg');
 @endphp
@@ -58,6 +61,30 @@
             @endforeach
         </div>
     </section>
+
+    @if(!empty($P))
+        <section class="border-y border-thc-cohs-blue/10 bg-[#f2f4f9]" aria-labelledby="cohs-principal-heading">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-14 lg:py-20">
+                <figure class="mx-auto w-full max-w-[22rem] lg:max-w-none" data-reveal>
+                    <img src="{{ $principalImage }}" alt="{{ $P['image_alt'] ?? 'Principal of the College of Health Sciences' }}" class="aspect-[4/5] w-full rounded-2xl object-cover object-top ring-1 ring-thc-cohs-blue/10" loading="lazy" decoding="async">
+                </figure>
+                <div data-reveal>
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-red-700">{{ $P['kicker'] }}</p>
+                    <h2 id="cohs-principal-heading" class="mt-4 max-w-3xl font-serif text-3xl font-semibold leading-tight tracking-tight text-[#13007c] sm:text-4xl">{{ $P['headline'] }}</h2>
+                    <p class="mt-5 font-serif text-lg font-semibold leading-relaxed text-thc-navy sm:text-xl">{{ $P['lead'] }}</p>
+                    <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-thc-navy/90 sm:text-base">
+                        @foreach(($P['paragraphs'] ?? []) as $messageParagraph)
+                            <p>{{ $messageParagraph }}</p>
+                        @endforeach
+                    </div>
+                    <div class="mt-6 border-t border-thc-cohs-blue/20 pt-5">
+                        <p class="font-serif text-xl font-semibold text-[#13007c]">{{ $P['name'] }}</p>
+                        <p class="mt-1 text-sm text-thc-navy/75">{{ $P['role'] }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <section class="border-b border-thc-cohs-blue/10 bg-white" aria-labelledby="cohs-history-heading">
         <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-20">

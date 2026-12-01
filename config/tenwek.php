@@ -844,6 +844,20 @@ return [
                 'Tenwek Hospital College - School of Health Sciences has qualified nurses since 1987. The school offers the best training in healthcare, mentorship, and matters of spirituality. In 1999 it graduated its first class of registered Community Health Nurses, and in 2022 its first class of registered Clinical Medicine and Surgery.',
                 'We offer a 3-year diploma in Kenya Registered Community Health Nursing (KRCHN) and a 3-year diploma in Clinical Medicine and Surgery, plus Higher National Diploma in Trauma and Emergency Nursing (KRT&EN), Higher Diploma in Cardiovascular Perfusion, and Higher National Diploma in Critical Care Nursing. Training combines classroom learning, clinical practice, and Christian service. The school is an affiliate of Africa Gospel Church.',
             ],
+            'principal_message' => [
+                'kicker' => 'A word from the Principal',
+                'headline' => 'Welcome to Tenwek Hospital College of Health Sciences',
+                'lead' => 'For nearly four decades, this college has trained nurses and clinical officers who carry both skill and compassion into every ward and community they serve.',
+                'paragraphs' => [
+                    'Here, you will learn at the bedside of a busy teaching and referral hospital, guided by dedicated tutors and clinicians who care about who you become, not only what you know.',
+                    'Our calling is simple: to care in Christ’s name. We invite you to join a community that will challenge you, support you and prepare you to serve with excellence and integrity.',
+                    'I look forward to welcoming you to our March 2027 intake.',
+                ],
+                'name' => 'Mr. Jackson Mosonik',
+                'role' => 'Principal, College of Health Sciences',
+                'image' => 'images/cohs/Mosonik.webp',
+                'image_alt' => 'Mr. Jackson Mosonik, Principal of the College of Health Sciences',
+            ],
             'vision' => [
                 'title' => 'Vision',
                 'text' => 'To train Christ-transformed and competent professionals serving humanity.',
