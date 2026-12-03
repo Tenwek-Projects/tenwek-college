@@ -6,7 +6,7 @@ return [
     'institution_legal' => env('TENWEK_INSTITUTION_LEGAL', 'Tenwek Hospital College'),
     'url' => env('APP_URL', 'https://tenwekhospitalcollege.ac.ke'),
     'locale' => env('APP_LOCALE', 'en_KE'),
-    'email_public' => env('TENWEK_PUBLIC_EMAIL', 'info@tenwekhospitalcollege.ac.ke'),
+    'email_public' => env('TENWEK_PUBLIC_EMAIL', 'shs@tenwekhosp.org'),
     'phone' => env('TENWEK_PUBLIC_PHONE', '+254 728 091 900'),
     'address' => [
         'street' => 'P.O. Box 39, 20400',

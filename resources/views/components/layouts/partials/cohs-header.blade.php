@@ -6,7 +6,7 @@
     $portalUrl = filled($topBar['portal_url'] ?? null)
         ? $topBar['portal_url']
         : route('downloads.index', ['school' => $school->slug]);
-    $topEmail = $topBar['email'] ?? 'info@tenwekhospitalcollege.ac.ke';
+    $topEmail = $topBar['email'] ?? 'shs@tenwekhosp.org';
     $topCallDisplay = $topBar['call_display'] ?? '+254 700 000 000';
     $topCallTel = preg_replace('/[^\d+]/', '', $topBar['call_tel'] ?? '+254700000000');
     $brandLogo = asset('Tenwek-collge-logo.png');
