@@ -43,6 +43,12 @@
         }
     }
 
+    $footerEmail = config('tenwek.email_public');
+    if ($landingHeader === 'soc' && $school instanceof \App\Models\School) {
+        $socContact = app(\App\Support\Soc\SocLandingRepository::class)->forSchool($school);
+        $footerEmail = $socContact['contact']['email'] ?? 'soc@tenwekhosp.org';
+    }
+
     $showPublicHeader = ! request()->routeIs('home') || in_array($landingHeader, ['soc', 'cohs'], true);
 
     $primaryNavHref = function (array $item): string {
@@ -467,7 +473,7 @@
                     </p>
                     <p class="mt-3 text-sm text-white/80">
                         <span class="block text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">{{ __('Email') }}</span>
-                        <a href="mailto:{{ config('tenwek.email_public') }}" class="thc-footer-link mt-0.5 inline-block break-all font-semibold text-white">{{ config('tenwek.email_public') }}</a>
+                        <a href="mailto:{{ $footerEmail }}" class="thc-footer-link mt-0.5 inline-block break-all font-semibold text-white">{{ $footerEmail }}</a>
                     </p>
                     <p class="thc-footer-col-title mt-8">{{ __('Also at Tenwek') }}</p>
                     <ul class="mt-3 space-y-2.5 text-sm">
