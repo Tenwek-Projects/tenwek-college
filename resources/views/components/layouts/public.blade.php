@@ -72,6 +72,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('ctc.jpg') }}">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P72JJCG7"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-seo :seo="$seo" />
 </head>
