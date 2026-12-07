@@ -21,6 +21,7 @@ rsync -r --delete --no-group --no-owner --no-perms --omit-dir-times \
   --exclude=storage/logs --exclude=storage/framework \
   --exclude=public/build \
   --exclude=public/storage \
+  --exclude=public/.well-known \
   --exclude='public/storage.bak-*' \
   "$STAGING"/ "$ROOT"/
 rm -rf "$STAGING"
