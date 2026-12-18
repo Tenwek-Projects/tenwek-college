@@ -69,14 +69,14 @@
                 <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">
                     {{ $hero['subhead'] }}
                 </p>
-                <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary justify-center gap-3 px-8 py-4 shadow-xl ring-1 ring-white/10">
-                        <span>{{ $primaryCtaLabel }}</span>
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                <div class="mt-14 grid grid-cols-2 items-stretch gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:items-center">
+                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-16 w-full justify-center gap-1 px-1.5 py-3 text-[11px] leading-tight shadow-xl ring-1 ring-white/10 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-sm">
+                        <span class="text-center">{{ $primaryCtaLabel }}</span>
+                        <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
-                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary justify-center gap-3 px-8 py-4">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m2 10 10-5 10 5-10 5-10-5zm4 2v4.5c3.6 2.5 8.4 2.5 12 0V12M22 10v6"/></svg>
-                        <span>{{ $secondaryCtaLabel }}</span>
+                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary min-h-16 w-full justify-center gap-1 px-1.5 py-3 text-[11px] leading-tight sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-sm">
+                        <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m2 10 10-5 10 5-10 5-10-5zm4 2v4.5c3.6 2.5 8.4 2.5 12 0V12M22 10v6"/></svg>
+                        <span class="text-center">{{ $secondaryCtaLabel }}</span>
                     </a>
                 </div>
             </div>
