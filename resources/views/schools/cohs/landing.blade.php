@@ -66,7 +66,7 @@
                     {{ $hero['headline'] }}
                 </h1>
                 <div class="mt-3 h-1.5 w-56 -rotate-2 rounded-full bg-violet-500" aria-hidden="true"></div>
-                <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">
+                <p class="mt-5 hidden max-w-xl text-lg leading-relaxed text-white/95 sm:block sm:text-xl">
                     {{ $hero['subhead'] }}
                 </p>
                 <div class="hidden sm:mt-10 sm:flex sm:flex-wrap sm:items-center">
