@@ -46,7 +46,7 @@
 <x-layouts.public :seo="$seo" landing-header="cohs" :school="$school">
     {{-- Hero: rhythm inspired by https://tenwekhospitalcollege.ac.ke/cohs/ --}}
     <section
-        class="relative flex min-h-[min(88svh,48rem)] flex-col justify-center overflow-hidden bg-[#0a184c]"
+        class="relative flex min-h-svh flex-col justify-center overflow-hidden bg-[#0a184c] sm:min-h-[min(88svh,48rem)]"
         aria-label="College of Health Sciences hero"
     >
         <div class="pointer-events-none absolute inset-0 overflow-hidden lg:inset-y-0 lg:left-[30%]" aria-hidden="true">
@@ -55,7 +55,7 @@
             <span class="absolute inset-0 hidden lg:block" style="background: linear-gradient(90deg, #0a184c 0%, rgba(10,24,76,0.98) 8%, rgba(10,24,76,0.86) 22%, rgba(10,24,76,0.64) 38%, rgba(10,24,76,0.36) 54%, rgba(10,24,76,0.12) 68%, transparent 82%);"></span>
         </div>
 
-        <div class="relative z-10 mx-auto w-[88%] max-w-none px-0 pb-28 pt-24 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
+        <div class="relative z-10 mx-auto w-[88%] max-w-none translate-y-12 px-0 pb-28 pt-24 sm:translate-y-0 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
             <div data-reveal class="max-w-xl">
                 <p class="mt-0 flex max-w-xl items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/85 sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
                     <span class="h-px w-5 shrink-0 bg-white/75 sm:w-12" aria-hidden="true"></span>
