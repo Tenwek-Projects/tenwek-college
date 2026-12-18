@@ -49,7 +49,7 @@
         class="relative flex min-h-[min(88svh,48rem)] flex-col justify-center overflow-hidden bg-[#0a184c]"
         aria-label="College of Health Sciences hero"
     >
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-[55%] overflow-hidden lg:inset-y-0 lg:left-[30%] lg:h-auto" aria-hidden="true">
+        <div class="pointer-events-none absolute inset-0 overflow-hidden lg:inset-y-0 lg:left-[30%]" aria-hidden="true">
             <img src="{{ e($heroImageUrl) }}" alt="" class="h-full w-full object-cover object-center">
             <span class="absolute inset-0 lg:hidden" style="background: linear-gradient(0deg, #0a184c 0%, rgba(10,24,76,0.45) 34%, transparent 78%);"></span>
             <span class="absolute inset-0 hidden lg:block" style="background: linear-gradient(90deg, #0a184c 0%, rgba(10,24,76,0.98) 8%, rgba(10,24,76,0.86) 22%, rgba(10,24,76,0.64) 38%, rgba(10,24,76,0.36) 54%, rgba(10,24,76,0.12) 68%, transparent 82%);"></span>
