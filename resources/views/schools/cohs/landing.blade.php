@@ -46,7 +46,7 @@
 <x-layouts.public :seo="$seo" landing-header="cohs" :school="$school">
     {{-- Hero: rhythm inspired by https://tenwekhospitalcollege.ac.ke/cohs/ --}}
     <section
-        class="relative flex min-h-svh flex-col justify-center overflow-hidden bg-[#0a184c] sm:min-h-[min(88svh,48rem)]"
+        class="relative flex min-h-svh flex-col justify-end overflow-hidden bg-[#0a184c] sm:min-h-[min(88svh,48rem)] sm:justify-center"
         aria-label="College of Health Sciences hero"
     >
         <div class="pointer-events-none absolute inset-0 overflow-hidden lg:inset-y-0 lg:left-[30%]" aria-hidden="true">
@@ -55,9 +55,9 @@
             <span class="absolute inset-0 hidden lg:block" style="background: linear-gradient(90deg, #0a184c 0%, rgba(10,24,76,0.98) 8%, rgba(10,24,76,0.86) 22%, rgba(10,24,76,0.64) 38%, rgba(10,24,76,0.36) 54%, rgba(10,24,76,0.12) 68%, transparent 82%);"></span>
         </div>
 
-        <div class="relative z-10 mx-auto w-[88%] max-w-none translate-y-12 px-0 pb-28 pt-24 sm:translate-y-0 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
-            <div data-reveal class="max-w-xl">
-                <p class="mt-0 flex max-w-xl items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/85 sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
+        <div class="relative z-10 mx-auto w-[88%] max-w-none px-0 pb-8 pt-24 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
+            <div data-reveal class="mx-auto max-w-xl text-center sm:mx-0 sm:text-left">
+                <p class="mt-0 flex max-w-xl items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/85 sm:justify-start sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
                     <span class="h-px w-5 shrink-0 bg-white/75 sm:w-12" aria-hidden="true"></span>
                     <span class="whitespace-nowrap">{{ $heroEyebrow }}</span>
                     <span class="h-px w-5 shrink-0 bg-white/65 sm:w-12" aria-hidden="true"></span>
@@ -65,18 +65,19 @@
                 <h1 class="mt-4 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-[4.5rem]">
                     {{ $hero['headline'] }}
                 </h1>
-                <div class="mt-3 h-1.5 w-56 -rotate-2 rounded-full bg-violet-500" aria-hidden="true"></div>
-                <p class="mt-5 hidden max-w-xl text-lg leading-relaxed text-white/95 sm:block sm:text-xl">
+                <div class="mx-auto mt-3 h-1.5 w-56 -rotate-2 rounded-full bg-violet-500 sm:mx-0" aria-hidden="true"></div>
+                <p class="mt-4 max-w-xl font-serif text-base leading-snug text-white/95 sm:mt-5 sm:font-sans sm:text-xl sm:leading-relaxed">
                     {{ $hero['subhead'] }}
                 </p>
-                <div class="hidden sm:mt-10 sm:flex sm:flex-wrap sm:items-center">
-                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-16 w-full justify-center gap-1 px-1.5 py-3 text-[11px] leading-tight shadow-xl ring-1 ring-white/10 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-sm">
+                <div class="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
+                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-14 w-full justify-center gap-2 rounded-2xl px-4 py-3 font-serif text-base leading-tight shadow-xl ring-1 ring-white/10 sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans sm:text-sm">
                         <span class="text-center">{{ $primaryCtaLabel }}</span>
-                        <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
-                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary min-h-16 w-full justify-center gap-1 px-1.5 py-3 text-[11px] leading-tight sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-sm">
-                        <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m2 10 10-5 10 5-10 5-10-5zm4 2v4.5c3.6 2.5 8.4 2.5 12 0V12M22 10v6"/></svg>
+                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary min-h-14 w-full justify-center gap-2 rounded-2xl px-4 py-3 font-serif text-base leading-tight sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans sm:text-sm">
+                        <svg class="hidden h-5 w-5 shrink-0 sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m2 10 10-5 10 5-10 5-10-5zm4 2v4.5c3.6 2.5 8.4 2.5 12 0V12M22 10v6"/></svg>
                         <span class="text-center">{{ $secondaryCtaLabel }}</span>
+                        <svg class="h-5 w-5 shrink-0 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
                 </div>
             </div>
