@@ -65,19 +65,19 @@
                 <h1 class="mt-4 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-[4.5rem]">
                     {{ $hero['headline'] }}
                 </h1>
-                <div class="mx-auto mt-3 h-1.5 w-56 -rotate-2 rounded-full bg-violet-500 sm:mx-0" aria-hidden="true"></div>
+                <div class="mx-auto mt-3 h-1.5 w-56 rounded-full bg-violet-500 sm:mx-0 sm:-rotate-2" aria-hidden="true"></div>
                 <p class="mt-4 max-w-xl font-serif text-base leading-snug text-white/95 sm:mt-5 sm:font-sans sm:text-xl sm:leading-relaxed">
                     {{ $hero['subhead'] }}
                 </p>
-                <div class="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
-                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-14 w-full justify-center gap-2 rounded-2xl px-4 py-3 font-serif text-base leading-tight shadow-xl ring-1 ring-white/10 sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans sm:text-sm">
+                <div class="mx-auto mt-6 flex w-[88%] flex-col gap-2 sm:mx-0 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                    <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-12 w-full justify-center gap-2 rounded-2xl px-3 py-2 font-serif text-sm leading-tight shadow-xl ring-1 ring-white/10 sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans">
                         <span class="text-center">{{ $primaryCtaLabel }}</span>
-                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
-                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary min-h-14 w-full justify-center gap-2 rounded-2xl px-4 py-3 font-serif text-base leading-tight sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans sm:text-sm">
+                    <a href="{{ $secondaryCtaUrl }}" class="thc-btn-secondary cohs-hero-cta-secondary min-h-12 w-full justify-center gap-2 rounded-2xl px-3 py-2 font-serif text-sm leading-tight sm:min-h-16 sm:w-auto sm:gap-3 sm:rounded-full sm:px-8 sm:py-4 sm:font-sans">
                         <svg class="hidden h-5 w-5 shrink-0 sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m2 10 10-5 10 5-10 5-10-5zm4 2v4.5c3.6 2.5 8.4 2.5 12 0V12M22 10v6"/></svg>
                         <span class="text-center">{{ $secondaryCtaLabel }}</span>
-                        <svg class="h-5 w-5 shrink-0 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        <svg class="h-4 w-4 shrink-0 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
                 </div>
             </div>
