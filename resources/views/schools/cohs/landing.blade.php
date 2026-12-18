@@ -55,7 +55,7 @@
             <span class="absolute inset-0 hidden lg:block" style="background: linear-gradient(90deg, #0a184c 0%, rgba(10,24,76,0.98) 8%, rgba(10,24,76,0.86) 22%, rgba(10,24,76,0.64) 38%, rgba(10,24,76,0.36) 54%, rgba(10,24,76,0.12) 68%, transparent 82%);"></span>
         </div>
 
-        <div class="relative z-10 mx-auto w-[88%] max-w-none px-0 pb-36 pt-16 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
+        <div class="relative z-10 mx-auto w-[88%] max-w-none px-0 pb-28 pt-24 sm:pb-40 sm:pt-20 lg:pb-40 lg:pt-16">
             <div data-reveal class="max-w-xl">
                 <p class="mt-0 flex max-w-xl items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/85 sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
                     <span class="h-px w-5 shrink-0 bg-white/75 sm:w-12" aria-hidden="true"></span>
@@ -69,7 +69,7 @@
                 <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">
                     {{ $hero['subhead'] }}
                 </p>
-                <div class="mt-14 grid grid-cols-2 items-stretch gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:items-center">
+                <div class="hidden sm:mt-10 sm:flex sm:flex-wrap sm:items-center">
                     <a href="{{ route($primaryCta['route'], $primaryCta['params']) }}" class="thc-btn-primary cohs-hero-cta-primary min-h-16 w-full justify-center gap-1 px-1.5 py-3 text-[11px] leading-tight shadow-xl ring-1 ring-white/10 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-sm">
                         <span class="text-center">{{ $primaryCtaLabel }}</span>
                         <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
